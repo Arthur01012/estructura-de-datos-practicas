@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Java vs C#: Consola, POO y Recursividad</title>
+<style>
+  @page {
+    size: letter;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #1f2937;
+    background: #ffffff;
+    font-size: 9.5pt;
+    line-height: 1.38;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 16.5pt;
+    color: #111827;
+    margin: 0 0 4px 0;
+  }
+  .subtitle {
+    font-size: 9.5pt;
+    color: #374151;
+    margin: 0 0 6px 0;
+    font-weight: 600;
+  }
+  .intro {
+    font-size: 9pt;
+    color: #4b5563;
+    margin: 0;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #1e3a8a;
+    margin: 16px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #cbd5e1;
+    page-break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    table-layout: fixed;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    font-size: 9pt;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .col-concepto { width: 24%; font-weight: 600; color: #111827; }
+  .col-java { width: 38%; }
+  .col-csharp { width: 38%; }
+  .col-rec-concepto { width: 22%; font-weight: 600; color: #111827; }
+  .col-rec-java { width: 46%; }
+  .col-rec-nota { width: 32%; color: #334155; }
+  code, pre {
+    font-family: "Consolas", "JetBrains Mono", "Courier New", monospace;
+    font-size: 8.3pt;
+    color: #0f172a;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.32;
+  }
+  .note-box {
+    background: #eff6ff;
+    border-left: 3.5px solid #1d4ed8;
+    padding: 8px 11px;
+    margin: 10px 0 14px 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  .checklist {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    break-inside: avoid;
+  }
+  .checklist h3 {
+    margin: 0 0 5px 0;
+    font-size: 10pt;
+    color: #1e3a8a;
+  }
+  .checklist ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 8.8pt;
+  }
+  .checklist li { margin-bottom: 3px; }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 3px;
+  }
+  .b-base { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .b-rec  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .b-aux  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .b-warn { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Java vs C#: diferencias de sintaxis para consola, POO y Recursividad</h1>
+  <p class="subtitle">Material de consulta para estudiantes — Programación Orientada a Objetos y Estructuras de Datos</p>
+  <p class="intro">Java y C# comparten la mayor parte de los fundamentos de POO: clases, objetos, encapsulamiento, herencia, polimorfismo e interfaces. Las diferencias más visibles aparecen en la sintaxis, las propiedades de C#, el manejo de la consola y algunas palabras reservadas. Al final se integra la guía completa de <strong>Recursividad en Java</strong> para examen.</p>
+</header>
+
+<h2>1. Sintaxis básica, consola y POO (Java vs C#)</h2>
+<table>
+  <thead>
+    <tr>
+      <th class="col-concepto">Concepto</th>
+      <th class="col-java">Java</th>
+      <th class="col-csharp">C#</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Mostrar texto en consola</td><td><code>System.out.println("Hola");</code></td><td><code>Console.WriteLine("Hola");</code></td></tr>
+    <tr><td>Mostrar sin salto de línea</td><td><code>System.out.print("Hola");</code></td><td><code>Console.Write("Hola");</code></td></tr>
+    <tr><td>Leer desde teclado</td><td><pre>Scanner scanner = new Scanner(System.in);
+String nombre = scanner.nextLine();</pre></td><td><code>string nombre = Console.ReadLine();</code></td></tr>
+    <tr><td>Leer un entero</td><td><code>int edad = Integer.parseInt(scanner.nextLine());</code></td><td><code>int edad = int.Parse(Console.ReadLine());</code></td></tr>
+    <tr><td>Importar librerías</td><td><code>import java.util.Scanner;</code></td><td><code>using System;</code></td></tr>
+    <tr><td>Punto de entrada</td><td><code>public static void main(String[] args)</code></td><td><code>static void Main(string[] args)</code></td></tr>
+    <tr><td>Clase básica</td><td><code>public class Persona { }</code></td><td><code>public class Persona { }</code></td></tr>
+    <tr><td>Crear objeto</td><td><code>Persona p = new Persona();</code></td><td><code>Persona p = new Persona();</code></td></tr>
+    <tr><td>Constructor</td><td><code>public Persona() { }</code></td><td><code>public Persona() { }</code></td></tr>
+    <tr><td>Atributo público</td><td><code>public String nombre;</code></td><td><code>public string nombre;</code></td></tr>
+    <tr><td>Atributo privado</td><td><code>private String nombre;</code></td><td><code>private string nombre;</code></td></tr>
+    <tr><td>Constante</td><td><code>final double PI = 3.1416;</code></td><td><code>const double PI = 3.1416;</code></td></tr>
+    <tr><td>Variable de solo lectura</td><td><code>final int edad = 20;</code></td><td><code>readonly int edad = 20;</code></td></tr>
+    <tr><td>Cadena de texto</td><td><code>String nombre = "Luis";</code></td><td><code>string nombre = "Luis";</code></td></tr>
+    <tr><td>Booleano</td><td><code>boolean activo = true;</code></td><td><code>bool activo = true;</code></td></tr>
+    <tr><td>Valor nulo</td><td><code>null</code></td><td><code>null</code></td></tr>
+    <tr><td>Método sin retorno</td><td><code>public void saludar() { }</code></td><td><code>public void Saludar() { }</code></td></tr>
+    <tr><td>Método con retorno</td><td><code>public int sumar(int a, int b) { return a+b; }</code></td><td><code>public int Sumar(int a, int b) { return a+b; }</code></td></tr>
+    <tr><td>Herencia</td><td><code>class Alumno extends Persona</code></td><td><code>class Alumno : Persona</code></td></tr>
+    <tr><td>Implementar interfaz</td><td><code>class Alumno implements IAlumno</code></td><td><code>class Alumno : IAlumno</code></td></tr>
+    <tr><td>Herencia + interfaz</td><td><code>class Alumno extends Persona implements IAlumno</code></td><td><code>class Alumno : Persona, IAlumno</code></td></tr>
+    <tr><td>Definir interfaz</td><td><code>interface IAlumno { }</code></td><td><code>interface IAlumno { }</code></td></tr>
+    <tr><td>Clase abstracta</td><td><code>public abstract class Persona { }</code></td><td><code>public abstract class Persona { }</code></td></tr>
+    <tr><td>Método abstracto</td><td><code>public abstract void Mostrar();</code></td><td><code>public abstract void Mostrar();</code></td></tr>
+    <tr><td>Sobrescribir método</td><td><pre>@Override
+public void Mostrar() { }</pre></td><td><code>public override void Mostrar() { }</code></td></tr>
+    <tr><td>Método virtual</td><td>Se usa un método normal o abstracto según el diseño.</td><td><code>public virtual void Mostrar() { }</code></td></tr>
+    <tr><td>Propiedad / getter-setter</td><td><pre>public String getNombre() { return nombre; }
+public void setNombre(String nombre) { this.nombre=nombre; }</pre></td><td><code>public string Nombre { get; set; }</code></td></tr>
+    <tr><td>Constructor con parámetro</td><td><code>public Persona(String nombre) { this.nombre = nombre; }</code></td><td><code>public Persona(string nombre) { this.nombre = nombre; }</code></td></tr>
+    <tr><td>Referencia al objeto actual</td><td><code>this</code></td><td><code>this</code></td></tr>
+    <tr><td>Llamar constructor padre</td><td><code>super(nombre);</code></td><td><code>base(nombre);</code></td></tr>
+    <tr><td>Llamar otro constructor</td><td><code>this(...);</code></td><td><code>this(...);</code></td></tr>
+    <tr><td>Paquete / namespace</td><td><code>package modelo;</code></td><td><code>namespace Modelo;</code></td></tr>
+    <tr><td>Excepciones</td><td><code>try { } catch (Exception e) { }</code></td><td><code>try { } catch (Exception e) { }</code></td></tr>
+    <tr><td>Lanzar excepción</td><td><code>throw new Exception("Error");</code></td><td><code>throw new Exception("Error");</code></td></tr>
+    <tr><td>Excepción declarada</td><td><code>throws IOException</code></td><td>No existe equivalente obligatorio.</td></tr>
+    <tr><td>AND lógico / OR lógico / Negación</td><td><code>&amp;&amp;</code> / <code>||</code> / <code>!</code></td><td><code>&amp;&amp;</code> / <code>||</code> / <code>!</code></td></tr>
+    <tr><td>Comparar cadenas</td><td><code>nombre.equals("Luis")</code></td><td><code>nombre == "Luis"</code></td></tr>
+    <tr><td>Interpolación de cadenas</td><td><code>"Hola " + nombre</code></td><td><code>$"Hola {nombre}"</code></td></tr>
+    <tr><td>Formateo de texto</td><td><code>String.format("Edad: %d", edad)</code></td><td><code>$"Edad: {edad}"</code> o <code>string.Format(...)</code></td></tr>
+    <tr><td>Arreglo</td><td><code>int[] numeros = new int[5];</code></td><td><code>int[] numeros = new int[5];</code></td></tr>
+    <tr><td>Arreglo inicializado</td><td><code>int[] numeros = {1, 2, 3};</code></td><td><code>int[] numeros = {1, 2, 3};</code></td></tr>
+    <tr><td>Lista dinámica</td><td><code>ArrayList&lt;String&gt; nombres = new ArrayList&lt;&gt;();</code></td><td><code>List&lt;string&gt; nombres = new List&lt;string&gt;();</code></td></tr>
+    <tr><td>For tradicional</td><td><code>for (int i=0; i&lt;10; i++)</code></td><td><code>for (int i=0; i&lt;10; i++)</code></td></tr>
+    <tr><td>For-each</td><td><code>for (String nombre : nombres)</code></td><td><code>foreach (string nombre in nombres)</code></td></tr>
+    <tr><td>Condicional</td><td><code>if (edad &gt;= 18) { }</code></td><td><code>if (edad &gt;= 18) { }</code></td></tr>
+    <tr><td>Switch</td><td><code>switch (opcion) { case 1: ... }</code></td><td><code>switch (opcion) { case 1: ... }</code></td></tr>
+    <tr><td>Método estático</td><td><code>public static void Mostrar() { }</code></td><td><code>public static void Mostrar() { }</code></td></tr>
+    <tr><td>Miembro estático</td><td><code>Persona.mostrar();</code></td><td><code>Persona.Mostrar();</code></td></tr>
+    <tr><td>Modificadores de acceso</td><td><code>public, private, protected</code></td><td><code>public, private, protected, internal</code></td></tr>
+    <tr><td>Clase no heredable</td><td><code>final class Persona</code></td><td><code>sealed class Persona</code></td></tr>
+    <tr><td>Genéricos / Tipo genérico</td><td><code>List&lt;T&gt;</code> / <code>public class Caja&lt;T&gt;</code></td><td><code>List&lt;T&gt;</code> / <code>public class Caja&lt;T&gt;</code></td></tr>
+    <tr><td>Conversión explícita</td><td><code>(int) numero</code></td><td><code>(int) numero</code></td></tr>
+    <tr><td>Conversión texto a entero</td><td><code>Integer.parseInt(texto)</code></td><td><code>int.Parse(texto)</code> / <code>int.TryParse(texto, out valor)</code></td></tr>
+    <tr><td>Documentación</td><td><code>/** ... */</code></td><td><code>/// ...</code></td></tr>
+    <tr><td>Propiedad de solo lectura</td><td>Getter sin setter</td><td><code>public string Nombre { get; }</code></td></tr>
+    <tr><td>Null-coalescing</td><td>No equivalente directo tradicional.</td><td><code>nombre ?? "Sin nombre"</code></td></tr>
+    <tr><td>Null-condicional</td><td>No equivalente tradicional.</td><td><code>objeto?.Metodo();</code></td></tr>
+    <tr><td>Inferencia de tipo</td><td><code>var nombre = "Luis";</code></td><td><code>var nombre = "Luis";</code></td></tr>
+    <tr><td>Obtener tipo</td><td><code>objeto.getClass()</code></td><td><code>objeto.GetType()</code></td></tr>
+  </tbody>
+</table>
+
+<h2>2. Diferencias que conviene enfatizar en POO</h2>
+<table>
+  <thead>
+    <tr>
+      <th class="col-concepto">Tema</th>
+      <th class="col-java">Java</th>
+      <th class="col-csharp">C#</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Herencia / Interfaces</td><td><code>extends</code> / <code>implements</code></td><td><code>:</code> / <code>:</code></td></tr>
+    <tr><td>Sobrescritura</td><td><code>@Override</code></td><td><code>override</code></td></tr>
+    <tr><td>Método virtual</td><td>No requiere <code>virtual</code> en el caso usual.</td><td><code>public virtual void Mostrar()</code></td></tr>
+    <tr><td>Propiedades</td><td>Getter y setter explícitos.</td><td><code>get; set;</code></td></tr>
+    <tr><td>String / Boolean</td><td><code>String</code> / <code>boolean</code></td><td><code>string</code> / <code>bool</code></td></tr>
+    <tr><td>Constante / Clase no heredable</td><td><code>final</code> / <code>final</code></td><td><code>const</code> / <code>sealed</code></td></tr>
+    <tr><td>Clase padre</td><td><code>super</code></td><td><code>base</code></td></tr>
+    <tr><td>Comparación de strings</td><td><code>.equals()</code></td><td><code>==</code></td></tr>
+    <tr><td>Interpolación</td><td><code>"Hola " + nombre</code></td><td><code>$"Hola {nombre}"</code></td></tr>
+    <tr><td>Namespace / package</td><td><code>package</code></td><td><code>namespace</code></td></tr>
+    <tr><td>Consola</td><td><code>System.out</code> / <code>Scanner</code></td><td><code>Console.WriteLine</code> / <code>Console.ReadLine</code></td></tr>
+  </tbody>
+</table>
+
+<h2>3. Ejemplo equivalente de POO</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:50%;">Java</th>
+      <th style="width:50%;">C#</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><pre>public class Persona {
+    private String nombre;
+    private int edad;
+
+    public Persona(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    public void mostrarDatos() {
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Edad: " + edad);
+    }
+}</pre></td>
+      <td><pre>public class Persona
+{
+    private string nombre;
+    private int edad;
+
+    public Persona(string nombre, int edad)
+    {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    public void MostrarDatos()
+    {
+        Console.WriteLine($"Nombre: {nombre}");
+        Console.WriteLine($"Edad: {edad}");
+    }
+}</pre></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note-box">
+  <strong>Idea pedagógica clave:</strong> en C# conviene introducir temprano las propiedades (<code>public string Nombre { get; set; }</code>) como alternativa idiomática a los getters y setters explícitos habituales en Java.
+</div>
+
+<div class="page-break"></div>
+
+<h2>4. Recursividad: equivalencias base (Java vs C#)</h2>
+<table>
+  <thead>
+    <tr>
+      <th class="col-concepto">Concepto</th>
+      <th class="col-java">Java</th>
+      <th class="col-csharp">C#</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Método recursivo básico</td><td><code>public static int factorial(int n) { if (n &lt;= 1) return 1; return n * factorial(n - 1); }</code></td><td><code>public static int Factorial(int n) { if (n &lt;= 1) return 1; return n * Factorial(n - 1); }</code></td></tr>
+    <tr><td>Caso base y condicional</td><td><code>if (n == 0) return 0;</code></td><td><code>if (n == 0) return 0;</code></td></tr>
+    <tr><td>Función local / auxiliar</td><td>Método privado auxiliar en la clase (ej. <code>invertirAuxiliar</code>, <code>verificarAuxiliar</code>).</td><td>Soporta funciones locales recursivas dentro de un método.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Recursividad en Java: patrones y ejercicios clave para examen</h2>
+<p class="intro" style="margin-bottom:8px;">Toda función recursiva recibe un valor, retorna un resultado (o completa un recorrido) y necesita un <strong>caso base</strong> y un <strong>caso recursivo</strong>. En arreglos y cadenas conviene usar un <strong>método público validador</strong> (<code>null</code>, vacío o tamaño <code>&lt;= 1</code>) y un <strong>método privado auxiliar</strong> con <code>indice</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="col-rec-concepto">Concepto / Operación</th>
+      <th class="col-rec-java">Implementación en Java</th>
+      <th class="col-rec-nota">Caso base, paso recursivo y nota rápida</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Estructura general</td><td><pre>tipo metodo(param) {
+  if (casoBase) return valor;
+  return metodo(paramMenor);
+}</pre></td><td>Siempre lleva un <code>if</code> de salida antes de la llamada recursiva.</td></tr>
+    <tr><td>Patrón Público + Auxiliar<br><em>(tu InversorCadena y VerificadorOrden)</em></td><td><pre>public boolean f(int[] d) {
+  if (d == null) return false;
+  if (d.length &lt;= 1) return true;
+  return aux(d, 0);
+}</pre></td><td>El método público valida <code>null</code> y casos triviales; el privado <code>aux(..., 0)</code> recorre con <code>indice</code>.</td></tr>
+    <tr><td>Imprimir cuenta regresiva</td><td><pre>void contar(int n) {
+  if (n == 0) return;
+  System.out.println(n);
+  contar(n - 1);
+}</pre></td><td>Sin retorno (<code>void</code>): imprime antes de llamar (<code>5, 4, 3, 2, 1</code>).</td></tr>
+    <tr><td>Imprimir en orden ascendente</td><td><pre>void contar(int n) {
+  if (n == 0) return;
+  contar(n - 1);
+  System.out.println(n);
+}</pre></td><td>Imprime después de la llamada (<code>1, 2, 3, 4, 5</code>) al regresar la pila.</td></tr>
+    <tr><td>Sumatoria y Pila de Ejecución<br><em>(tu sumatoriaR en recursvidad.java)</em></td><td><pre>int sumatoriaR(int x) {
+  if (x == 0) return x;
+  x = x + sumatoriaR(x - 1);
+  return x;
+}</pre></td><td>Caso base: <code>x == 0</code>. Al bajar apila (<code>5, 4, 3...</code>); al subir desapila sumando (<code>1, 3, 6, 10, 15</code>).</td></tr>
+    <tr><td>Factorial (<code>n!</code>)<br><em>(en recursvidad.java)</em></td><td><pre>int factorial(int n) {
+  if (n &lt;= 1) return 1;
+  return n * factorial(n - 1);
+}</pre></td><td>Caso base: <code>n &lt;= 1 &rarr; 1</code>. Ej: <code>factorial(4) = 4 * 3 * 2 * 1 = 24</code>.</td></tr>
+    <tr><td>Fibonacci<br><em>(en recursvidad.java)</em></td><td><pre>int fibonacci(int n) {
+  if (n &lt;= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}</pre></td><td>Caso base: <code>n &lt;= 1 &rarr; n</code> (<code>0</code> o <code>1</code>). Hace doble llamada recursiva.</td></tr>
+    <tr><td>Potencia (<code>base^exp</code>)<br><em>(Práctica 2)</em></td><td><pre>long potencia(int base, int exp) {
+  if (exp == 0) return 1;
+  return base * potencia(base, exp - 1);
+}</pre></td><td>Caso base: <code>exp == 0 &rarr; 1</code>. Requiere <code>exp &gt;= 0</code>. Ej: <code>potencia(2, 3) = 8</code>.</td></tr>
+    <tr><td>Producto por sumas sucesivas<br><em>(Nueva práctica 4)</em></td><td><pre>int producto(int a, int b) {
+  if (b == 0) return 0;
+  return a + producto(a, b - 1);
+}</pre></td><td>Caso base: <code>b == 0 &rarr; 0</code>. Suma <code>a</code> un total de <code>b</code> veces.</td></tr>
+    <tr><td>Sumar dígitos de un entero<br><em>(Práctica 2)</em></td><td><pre>int sumarDigitos(int n) {
+  if (n &lt; 10) return n;
+  return (n % 10) + sumarDigitos(n / 10);
+}</pre></td><td><code>n % 10</code> saca el último dígito; <code>n / 10</code> lo recorta. Ej: <code>452 &rarr; 11</code>.</td></tr>
+    <tr><td>Contar dígitos de un entero</td><td><pre>int contarDigitos(int n) {
+  if (n &lt; 10) return 1;
+  return 1 + contarDigitos(n / 10);
+}</pre></td><td>Caso base: <code>n &lt; 10 &rarr; 1</code>. Ej: <code>contarDigitos(452) &rarr; 3</code>.</td></tr>
+    <tr><td>Invertir un número</td><td><pre>int invNum(int n, int res) {
+  if (n == 0) return res;
+  return invNum(n / 10, res * 10 + n % 10);
+}</pre></td><td>Llamar inicialmente con <code>res = 0</code>. Ej: <code>invNum(123, 0) &rarr; 321</code>.</td></tr>
+    <tr><td>MCD (Algoritmo de Euclides)<br><em>(Nueva práctica 3)</em></td><td><pre>int mcd(int a, int b) {
+  if (b == 0) return a;
+  return mcd(b, a % b);
+}</pre></td><td>Caso base: <code>b == 0 &rarr; a</code>. Reduce el problema con el residuo <code>a % b</code>. Ej: <code>mcd(48, 18) &rarr; 6</code>.</td></tr>
+    <tr><td>Decimal a binario<br><em>(Nueva práctica 3)</em></td><td><pre>String aBinario(int n) {
+  if (n &lt; 2) return String.valueOf(n);
+  return aBinario(n / 2) + (n % 2);
+}</pre></td><td>Caso base: <code>n &lt; 2</code>. Concatena el residuo al final. Ej: <code>10 &rarr; "1010"</code>.</td></tr>
+    <tr><td>Invertir cadena con índice<br><em>(tu InversorCadena.java)</em></td><td><pre>String invertirAux(String t, int i) {
+  if (i == t.length() - 1)
+    return String.valueOf(t.charAt(i));
+  return invertirAux(t, i + 1) + t.charAt(i);
+}</pre></td><td>Caso base: último carácter (<code>i == t.length() - 1</code>). Al desapilar concatena cada carácter al final.</td></tr>
+    <tr><td>Invertir cadena con <code>substring</code></td><td><pre>String inv(String s) {
+  if (s.length() &lt;= 1) return s;
+  return inv(s.substring(1)) + s.charAt(0);
+}</pre></td><td>Alternativa sin índice: pasa el primer carácter al final usando <code>substring(1)</code>.</td></tr>
+    <tr><td>Contar carácter en cadena<br><em>(Práctica 2)</em></td><td><pre>int contarCaracter(String t, char obj) {
+  if (t == null || t.isEmpty()) return 0;
+  return (t.charAt(0) == obj ? 1 : 0)
+       + contarCaracter(t.substring(1), obj);
+}</pre></td><td>Caso base: <code>t.isEmpty() &rarr; 0</code>. Avanza quitando el primer carácter con <code>t.substring(1)</code>.</td></tr>
+    <tr><td>Palíndromo con <code>substring</code><br><em>(tu palindromo.java)</em></td><td><pre>boolean esPalindromo(String t) {
+  if (t.length() &lt;= 1) return true;
+  if (t.charAt(0) == t.charAt(t.length() - 1))
+    return esPalindromo(t.substring(1, t.length() - 1));
+  return false;
+}</pre></td><td>Limpia primero con <code>replace(" ", "").toLowerCase()</code>. Recorta primer y último carácter.</td></tr>
+    <tr><td>Palíndromo con dos índices</td><td><pre>boolean pal(String s, int i, int f) {
+  if (i &gt;= f) return true;
+  if (s.charAt(i) != s.charAt(f)) return false;
+  return pal(s, i + 1, f - 1);
+}</pre></td><td>Llamar con <code>i = 0, f = s.length() - 1</code>. Compara extremos sin crear subcadenas.</td></tr>
+    <tr><td>Sumar arreglo<br><em>(tu sumar en recursvidad.java)</em></td><td><pre>int sumar(int[] arr, int i) {
+  if (i &gt;= arr.length) return 0;
+  return arr[i] + sumar(arr, i + 1);
+}</pre></td><td>Caso base: <code>i &gt;= arr.length &rarr; 0</code>. Llamar con <code>i = 0</code>.</td></tr>
+    <tr><td>Buscar en arreglo (lineal)<br><em>(Práctica 2)</em></td><td><pre>int buscarEnArreglo(int[] arr, int val, int i) {
+  if (arr == null || i &gt;= arr.length) return -1;
+  if (arr[i] == val) return i;
+  return buscarEnArreglo(arr, val, i + 1);
+}</pre></td><td>Dos casos base: fin del arreglo (<code>-1</code>) o coincidencia (<code>i</code>). Llamar con <code>i = 0</code>.</td></tr>
+    <tr><td>Máximo de un arreglo<br><em>(Nueva práctica 4)</em></td><td><pre>int maximo(int[] arr, int i) {
+  if (i == arr.length - 1) return arr[i];
+  return Math.max(arr[i], maximo(arr, i + 1));
+}</pre></td><td>Caso base: último elemento (<code>i == arr.length - 1</code>). Llamar con <code>i = 0</code>.</td></tr>
+    <tr><td>Contar pares en arreglo<br><em>(Nueva práctica 4)</em></td><td><pre>int contarPares(int[] arr, int i) {
+  if (i &gt;= arr.length) return 0;
+  return (arr[i] % 2 == 0 ? 1 : 0)
+       + contarPares(arr, i + 1);
+}</pre></td><td>Caso base: <code>i &gt;= arr.length &rarr; 0</code>. Suma <code>1</code> si <code>arr[i]</code> es par.</td></tr>
+    <tr><td>Verificar arreglo ordenado<br><em>(tu VerificadorOrden.java)</em></td><td><pre>boolean aux(int[] d, int i) {
+  if (i == d.length - 1) return true;
+  if (d[i] &gt; d[i + 1]) return false;
+  return aux(d, i + 1);
+}</pre></td><td>Dos casos base: llega al final (<code>true</code>) o encuentra un par desordenado (<code>false</code>).</td></tr>
+    <tr><td>Búsqueda binaria recursiva</td><td><pre>int binaria(int[] a, int x, int ini, int fin) {
+  if (ini &gt; fin) return -1;
+  int m = (ini + fin) / 2;
+  if (a[m] == x) return m;
+  return (a[m] &lt; x)
+    ? binaria(a, x, m + 1, fin)
+    : binaria(a, x, ini, m - 1);
+}</pre></td><td>Requiere arreglo ordenado. Llamar con <code>ini = 0, fin = a.length - 1</code>.</td></tr>
+    <tr><td>Recorrer nodos (Lista / Pila)<br><em>(Práctica 10)</em></td><td><pre>double sumarNodos(Nodo n) {
+  if (n == null) return 0.0;
+  return n.dato.getTotal() + sumarNodos(n.siguiente);
+}</pre></td><td>Caso base: <code>n == null &rarr; 0.0</code>. Avanza con <code>n.siguiente</code>.</td></tr>
+    <tr><td>Error: <code>StackOverflowError</code></td><td><code>int f(int n) { return f(n); }</code></td><td>Ocurre si falta el caso base o el parámetro nunca se acerca a él.</td></tr>
+    <tr><td>Error: olvidar <code>return</code></td><td><code>if (n &gt; 0) f(n - 1);</code> (sin <code>return</code>)</td><td>En métodos que devuelven valor, siempre pon <code>return</code> en la llamada recursiva.</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Guía fácil de identificar: Métodos Auxiliares y Prácticas Clave</h2>
+<p class="intro" style="margin-bottom:8px;">Resumen de tus prácticas donde separas la <strong>validación / interfaz pública</strong> de la <strong>lógica auxiliar</strong>, con etiquetas visuales para identificar rápido qué hace cada parte.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="col-rec-concepto">Práctica</th>
+      <th class="col-rec-java">Código clave con métodos auxiliares</th>
+      <th class="col-rec-nota">Cómo identificar cada parte</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>TDA Hora</strong><br><em>(tdaHora.java)</em></td>
+      <td><pre>public void setHora(int hora) {
+  this.hora = esHoraValida(hora) ? hora : 0;
+}
+public boolean esHoraValida(int h) {
+  return h &gt;= 0 &amp;&amp; h &lt; HORA_DIA;
+}
+public tdaHora(tdaHora x) { // Constructor copia
+  this.hora = x.hora; this.minuto = x.minuto;
+}</pre></td>
+      <td>
+        <span class="badge b-aux">Auxiliar</span> <code>esHoraValida</code>, <code>esMinutoValido</code>, <code>esSegundoValido</code> validan antes de asignar.<br>
+        <span class="badge b-warn">Ojo</span> Usa siempre <code>this.hora</code> en setters para no modificar solo el parámetro.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Inversor de Cadena</strong><br><em>(InversorCadena.java)</em></td>
+      <td><pre>public String invertir(String texto) {
+  if (texto == null) return null;
+  if (texto.length() &lt;= 1) return texto;
+  return invertirAuxiliar(texto, 0);
+}
+private String invertirAuxiliar(String t, int i) {
+  if (i == t.length() - 1)
+    return String.valueOf(t.charAt(i));
+  return invertirAuxiliar(t, i + 1) + t.charAt(i);
+}</pre></td>
+      <td>
+        <span class="badge b-aux">Auxiliar</span> <code>invertirAuxiliar(t, 0)</code> oculta el índice inicial.<br>
+        <span class="badge b-base">Caso Base</span> <code>i == t.length() - 1</code> (última letra).<br>
+        <span class="badge b-rec">Recursivo</span> <code>invertirAuxiliar(t, i + 1) + t.charAt(i)</code>.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Verificador de Orden</strong><br><em>(VerificadorOrden.java)</em></td>
+      <td><pre>public static boolean estaOrdenado(int[] datos) {
+  if (datos == null) return false;
+  if (datos.length &lt;= 1) return true;
+  return verificarAuxiliar(datos, 0);
+}
+private static boolean verificarAuxiliar(int[] d, int i) {
+  if (i == d.length - 1) return true;
+  if (d[i] &gt; d[i + 1]) return false;
+  return verificarAuxiliar(d, i + 1);
+}</pre></td>
+      <td>
+        <span class="badge b-aux">Auxiliar</span> <code>verificarAuxiliar(datos, 0)</code>.<br>
+        <span class="badge b-base">Caso Base 1</span> Llega al final (<code>true</code>).<br>
+        <span class="badge b-base">Caso Base 2</span> <code>d[i] &gt; d[i + 1]</code> (<code>false</code>).<br>
+        <span class="badge b-rec">Recursivo</span> Avanza con <code>i + 1</code>.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Palíndromo</strong><br><em>(palindromo.java)</em></td>
+      <td><pre>String limpia = frase.replace(" ", "").toLowerCase();
+public static boolean esPalindromo(String t) {
+  if (t.length() &lt;= 1) return true;
+  if (t.charAt(0) == t.charAt(t.length() - 1))
+    return esPalindromo(t.substring(1, t.length() - 1));
+  return false;
+}</pre></td>
+      <td>
+        <span class="badge b-aux">Limpieza</span> Quita espacios y pasa a minúsculas antes de llamar.<br>
+        <span class="badge b-base">Caso Base</span> <code>t.length() &lt;= 1 &rarr; true</code>.<br>
+        <span class="badge b-rec">Recursivo</span> Recorta extremos con <code>substring(1, len - 1)</code>.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Sumatoria y Traza</strong><br><em>(recursvidad.java)</em></td>
+      <td><pre>public static int sumatoriaR(int x) {
+  if (x == 0) return x;
+  x = x + sumatoriaR(x - 1);
+  return x;
+}</pre></td>
+      <td>
+        <span class="badge b-base">Caso Base</span> <code>x == 0</code> detiene la bajada.<br>
+        <span class="badge b-rec">Traza</span> Para <code>x=3</code>: apila <code>3, 2, 1, 0</code> y desapila sumando <code>0&rarr;1&rarr;3&rarr;6</code>.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. Matrices en Java: Enteros (<code>int[][]</code>) vs Cadenas (<code>String[][]</code>)</h2>
+<p class="intro" style="margin-bottom:8px;">En Java una matriz es un arreglo de arreglos. A diferencia de C# (<code>m[i, j]</code>), en Java <strong>siempre</strong> se usan corchetes dobles: <code>m[i][j]</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="col-concepto">Operación</th>
+      <th class="col-java">Matriz de Enteros (<code>int[][]</code>)</th>
+      <th class="col-csharp">Matriz de Cadenas (<code>String[][]</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Declaración y tamaño</td>
+      <td><code>int[][] m = new int[3][4];</code> (3 filas, 4 cols; inicia en <code>0</code>).</td>
+      <td><code>String[][] m = new String[3][4];</code> (inicia en <code>null</code>).</td>
+    </tr>
+    <tr>
+      <td>Inicialización directa</td>
+      <td><pre>int[][] m = {
+  {1, 2, 3},
+  {4, 5, 6}
+};</pre></td>
+      <td><pre>String[][] m = {
+  {"Ana", "Luis"},
+  {"Eva", "Leo"}
+};</pre></td>
+    </tr>
+    <tr>
+      <td>Recorrido completo</td>
+      <td><pre>for (int i = 0; i &lt; m.length; i++) {
+  for (int j = 0; j &lt; m[i].length; j++) {
+    System.out.print(m[i][j] + " ");
+  }
+  System.out.println();
+}</pre></td>
+      <td><pre>for (int i = 0; i &lt; m.length; i++) {
+  for (int j = 0; j &lt; m[i].length; j++) {
+    System.out.print((m[i][j] != null ? m[i][j] : "-") + " ");
+  }
+  System.out.println();
+}</pre></td>
+    </tr>
+    <tr>
+      <td>Llenado con <code>Scanner</code></td>
+      <td><code>m[i][j] = sc.nextInt();</code> (limpiar salto si luego lees texto).</td>
+      <td><code>m[i][j] = sc.nextLine();</code></td>
+    </tr>
+    <tr>
+      <td>Comparar / Buscar valor</td>
+      <td><code>if (m[i][j] == buscado)</code> (operador <code>==</code>).</td>
+      <td><code>if (m[i][j] != null &amp;&amp; m[i][j].equalsIgnoreCase(buscado))</code></td>
+    </tr>
+    <tr>
+      <td>Intercambiar columnas<br><em>(tu matrices.java)</em></td>
+      <td><pre>int temp = arr[i][1];
+arr[i][1] = arr[i][2];
+arr[i][2] = temp;</pre></td>
+      <td><pre>String temp = arr[i][1];
+arr[i][1] = arr[i][2];
+arr[i][2] = temp;</pre></td>
+    </tr>
+    <tr>
+      <td>Diferencia Java vs C#</td>
+      <td>Java: <code>arr[i][j]</code> &nbsp;|&nbsp; C#: <code>arr[i, j]</code></td>
+      <td><code>m.length</code> = filas &nbsp;|&nbsp; <code>m[i].length</code> = columnas de la fila <code>i</code>.</td>
+    </tr>
+    <tr>
+      <td>Recorrido recursivo de matriz</td>
+      <td><pre>int sumarMat(int[][] m, int f, int c) {
+  if (f == m.length) return 0;
+  if (c == m[f].length) return sumarMat(m, f + 1, 0);
+  return m[f][c] + sumarMat(m, f, c + 1);
+}</pre></td>
+      <td><span class="badge b-base">Base</span> <code>f == m.length</code>.<br><span class="badge b-rec">Avance</span> Fin de fila: <code>(f+1, 0)</code>; si no, <code>(f, c+1)</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="checklist">
+  <h3>Checklist y tip rápido para el examen</h3>
+  <ol>
+    <li><strong>Traza de pila (prueba de escritorio):</strong> dibuja la pila de llamadas hacia abajo hasta el <strong>caso base</strong> y luego devuelve los resultados hacia arriba resolviendo lo pendiente en cada nivel (como <code>sumatoriaR</code>).</li>
+    <li><strong>Caso base:</strong> confirma que exista un <code>if (...) return ...;</code> antes de la llamada recursiva.</li>
+    <li><strong>Avance:</strong> verifica que el parámetro cambie hacia el caso base (<code>indice + 1</code>, <code>n - 1</code>, <code>n / 10</code>, <code>substring(1)</code>).</li>
+    <li><strong>Validaciones:</strong> revisa <code>null</code>, cadenas vacías o arreglos de longitud <code>&lt;= 1</code> en el método público.</li>
+    <li><strong>Retorno:</strong> asegúrate de incluir <code>return</code> en la llamada recursiva si el método no es <code>void</code>.</li>
+  </ol>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estructura de Datos — Índice de Objetos de Aprendizaje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  /* Estilos específicos del índice */
+  .wrap{max-width:960px; padding:0 24px 80px;}
+  .hero{padding:56px 24px 34px;}
+  .hero h1{font-size:2rem; margin:0 0 8px;}
+  .hero .clave{font-family:'JetBrains Mono',monospace; color:var(--text-dim); font-size:.85rem; margin-bottom:18px;}
+  .hero p{max-width:680px; font-size:.98rem;}
+
+  .info-grid{max-width:960px; margin:34px auto 0; padding:0 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  @media (max-width:760px){.info-grid{grid-template-columns:repeat(2,1fr);}}
+  .info-item{background:var(--ink-2); border:1px solid #2E3549; border-radius:8px; padding:14px 16px; text-align:center;}
+  .info-item .k{font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text-dim);}
+  .info-item .v{font-family:'JetBrains Mono',monospace; font-size:.95rem; color:#fff; margin-top:4px; font-weight:700;}
+
+  .purpose{max-width:820px; margin:34px auto 0; padding:18px 24px; background:var(--ink-2); border-left:3px solid var(--teal); border-radius:0 8px 8px 0;}
+  .purpose .k{color:var(--teal); font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; margin-bottom:6px;}
+  .purpose p{color:var(--text-dim); font-size:.94rem; margin:0;}
+
+  .unit{max-width:960px; margin:0 auto; padding:48px 24px 0;}
+  .unit-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap;}
+  .unit-num{font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:1rem; font-weight:700;}
+  .unit-head h2{font-size:1.4rem; margin:0; color:#fff;}
+  .unit-hours{color:var(--text-dim); font-size:.82rem; font-family:'JetBrains Mono',monospace;}
+  .unit-purpose{color:var(--text-dim); font-size:.92rem; margin:6px 0 22px; max-width:760px;}
+
+  .card-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:640px){.card-grid{grid-template-columns:1fr;}}
+  .card.wide{grid-column:1/-1;}
+  .card{display:block; background:var(--ink-2); border:1px solid #2E3549; border-radius:10px; padding:18px 20px; text-decoration:none; color:var(--text); transition:border-color .15s, transform .15s;}
+  .card:hover{border-color:var(--amber); transform:translateY(-2px);}
+  .card .tag{font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--amber); font-weight:700;}
+  .card h3{margin:6px 0 6px; font-size:1.08rem; color:#fff;}
+  .card p{margin:0; font-size:.86rem; color:var(--text-dim);}
+  .card .go{display:inline-block; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--teal);}
+  .card code{font-family:'JetBrains Mono',monospace; font-size:.84em; color:var(--amber); background:rgba(232,163,61,.12); border:1px solid rgba(232,163,61,.25); padding:.5px 5px; border-radius:4px;}
+
+  .signature{max-width:960px; margin:64px auto 0;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</div>
+  <h1>Estructura de Datos</h1>
+  <div class="clave">Clave: E-ETD-2 · Competencia específica · 4º cuatrimestre</div>
+  <p>Índice de objetos de aprendizaje interactivos: un bloque de fundamentos previo (Unidad 0) y las tres unidades del programa de asignatura.</p>
+</div>
+
+<div class="info-grid">
+  <div class="info-item"><div class="k">Créditos</div><div class="v">4.69</div></div>
+  <div class="info-item"><div class="k">Modalidad</div><div class="v">Escolarizada</div></div>
+  <div class="info-item"><div class="k">Horas / semana</div><div class="v">5</div></div>
+  <div class="info-item"><div class="k">Horas totales</div><div class="v">75</div></div>
+</div>
+
+<div class="purpose">
+  <div class="k">Propósito de aprendizaje de la asignatura</div>
+  <p>El estudiante implementará algoritmos que utilicen estructuras de datos para mejorar el rendimiento, calidad y mantenibilidad de los sistemas informáticos, a través de la modularidad y escalabilidad que satisfagan las necesidades de la organización.</p>
+</div>
+
+<!-- UNIDAD 0 -->
+<div class="unit">
+  <div class="unit-head">
+    <span class="unit-num">Unidad 0</span>
+    <h2>Fundamentos de programación</h2>
+    <span class="unit-hours">Punto de partida · requisito previo del curso</span>
+  </div>
+  <p class="unit-purpose">Unidad introductoria para homologar la base de todos los estudiantes: los elementos con los que se construye cualquier programa, antes de entrar a las estructuras de datos. Si dominas esta unidad, las unidades I a III te resultarán mucho más fluidas.</p>
+
+  <div class="card-grid">
+    <a class="card wide" href="fundamentos/elementos-programa-java.html">
+      <div class="tag">Tema · Elementos de un programa</div>
+      <h3>Elementos de un Programa Java</h3>
+      <p>Comentarios, identificadores, variables y valores, tipos de datos primitivos, literales, operadores, expresiones aritméticas y lógicas, conversión de tipos y palabras reservadas, con ejemplos, errores frecuentes y autoevaluación.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card wide" href="fundamentos/instrucciones-control-condicionales-java.html">
+      <div class="tag">Tema · Instrucciones de control</div>
+      <h3>Instrucciones de control: condicionales</h3>
+      <p>Seudocódigo y programación estructurada, <code>if</code>, <code>if...else</code>, el operador <code>?:</code>, cadenas <code>else if</code>, el problema del else suelto, bloques y llaves, <code>switch</code> con <code>break</code>, el caso LibroCalificaciones, <code>break</code>/<code>continue</code>, errores frecuentes y autoevaluación.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card wide" href="fundamentos/instrucciones-control-repetitivas-java.html">
+      <div class="tag">Tema · Instrucciones de control</div>
+      <h3>Instrucciones de control: repetición</h3>
+      <p>La instrucción <code>while</code> y su anatomía en tres fases, repetición controlada por contador y por centinela, ciclos anidados, operadores <code>+=</code>, <code>++</code>/<code>--</code>, los ocho tipos primitivos, los casos LibroCalificaciones y Analisis, el ciclo infinito, ejemplos de GUI con ciclos, errores frecuentes y autoevaluación.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card wide" href="fundamentos/tipos-datos-clases-objetos-java.html">
+      <div class="tag">Tema · Tipos de datos: clases y objetos</div>
+      <h3>Tipos de datos: clases y objetos (Joyanes, cap. 2)</h3>
+      <p>Abstracción y tipo de dato abstracto, especificación informal y formal, la clase como implementación, visibilidad y paquetes, métodos con ficheros, constructores por defecto y copia, recolección de basura, <code>this</code>, miembros <code>static</code> y la clase <code>Object</code> — con errores frecuentes, checklist de revisión y autoevaluación.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card wide" href="fundamentos/clases-objetos-herencia-java.html">
+      <div class="tag">Tema · Clases, objetos y herencia</div>
+      <h3>Clases y objetos a fondo + herencia</h3>
+      <p>Los capítulos 8 y 9 de Deitel: interfaz pública y datos privados, constructores sobrecargados, <code>this</code>, composición, <code>enum</code>, miembros <code>static</code>/<code>final</code>, paquetes, y la herencia con <code>extends</code>, <code>super</code>, <code>protected</code>, la cadena de constructores hasta <code>Object</code> y las reglas de la buena ingeniería — con taller de herencia paso a paso, mapa de acceso interactivo y errores frecuentes.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card wide" href="fundamentos/recursividad-java.html">
+      <div class="tag">Tema · Recursividad</div>
+      <h3>Recursividad en Java: métodos que se llaman a sí mismos</h3>
+      <p>Caso base y paso recursivo, factoriales, serie de Fibonacci, la pila de llamadas y sus registros de activación, recursión vs. iteración, torres de Hanoi, fractales y la vuelta atrás (backtracking) — con un <b>trazador de la pila de llamadas</b> paso a paso y un fractal interactivo por niveles.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+  </div>
+</div>
+
+<!-- UNIDAD I -->
+<div class="unit">
+  <div class="unit-head">
+    <span class="unit-num">Unidad I</span>
+    <h2>Conceptos básicos de estructuras de datos orientadas a objetos</h2>
+    <span class="unit-hours">20 h (10 saber · 10 saber hacer)</span>
+  </div>
+  <p class="unit-purpose">El estudiante desarrollará habilidades para implementar estructuras de datos utilizando tipos de datos abstractos, recursividad, arreglos, clases parametrizadas y tipos genéricos, con el fin de optimizar la gestión y manipulación de información.</p>
+
+  <div class="card-grid">
+    <a class="card wide" href="guia-instalacion-java-netbeans.html">
+      <div class="tag">Material extra · Preparación del entorno</div>
+      <h3>Guía de instalación: Java + NetBeans</h3>
+      <p>Prepara tu equipo desde cero para las actividades de la Unidad I y de todo el curso: instala el JDK 21, configura NetBeans IDE y ejecuta tu primer programa, con lista de verificación y pasos para Windows, macOS y Linux.</p>
+      <span class="go">Abrir guía de instalación →</span>
+    </a>
+    <a class="card" href="tda-cuenta-bancaria-java.html">
+      <div class="tag">Tema · Tipos de datos abstractos</div>
+      <h3>Tipos de Datos Abstractos (TDA)</h3>
+      <p>Especificación vs. implementación, encapsulamiento sin interfaces, ejemplo con cuenta bancaria.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="recursion-java-explicacion.html">
+      <div class="tag">Tema · Recursividad</div>
+      <h3>Funciones Recursivas</h3>
+      <p>Caso base y caso recursivo, visualizador de pila de llamadas, ejemplos trabajados.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="arreglos-java-explicacion.html">
+      <div class="tag">Tema · Arreglos</div>
+      <h3>Arreglos</h3>
+      <p>Concepto, características, declaración, creación y manipulación con recorrido animado.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="genericos-java-explicacion.html">
+      <div class="tag">Tema · Clases parametrizadas</div>
+      <h3>Genéricos y Clases Parametrizadas</h3>
+      <p>Parámetros de tipo, relación con la instanciación, molde interactivo de tipo variable.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+  </div>
+</div>
+
+<!-- UNIDAD II -->
+<div class="unit">
+  <div class="unit-head">
+    <span class="unit-num">Unidad II</span>
+    <h2>Estructuras de datos básicas</h2>
+    <span class="unit-hours">35 h (10 saber · 25 saber hacer)</span>
+  </div>
+  <p class="unit-purpose">El estudiante implementará estructuras de datos básicas, algoritmos de ordenamiento y búsqueda, así como el análisis de la complejidad de los algoritmos, para diseñar soluciones óptimas.</p>
+
+  <div class="card-grid">
+    <a class="card wide" href="practica-listas-ligadas-java.html">
+      <div class="tag">Práctica guiada · Taller paso a paso</div>
+      <h3>Práctica guiada: Listas ligadas en Java</h3>
+      <p>Construye una lista ligada simple desde cero en NetBeans y ejecútala en consola con un menú interactivo: clases <code>Nodo</code>, <code>ListaEnlazada</code>, <code>Main</code>, operaciones de inserción, eliminación, búsqueda y recorrido con checklist interactivo de progreso.</p>
+      <span class="go">Abrir práctica guiada →</span>
+    </a>
+    <a class="card" href="listas-enlazadas-java.html">
+      <div class="tag">Tema · Estructura de datos dinámica</div>
+      <h3>Listas Enlazadas</h3>
+      <p>Concepto y características de estructuras dinámicas; listas simples, dobles y circulares.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="pilas-java-explicacion.html">
+      <div class="tag">Tema · Pilas</div>
+      <h3>Pilas</h3>
+      <p>Concepto LIFO, componentes, operaciones push/pop/peek, función práctica.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="colas-java-explicacion.html">
+      <div class="tag">Tema · Colas</div>
+      <h3>Colas</h3>
+      <p>Concepto FIFO, componentes, operaciones enqueue/dequeue, función práctica.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="algoritmos-ordenamiento-busqueda-java.html">
+      <div class="tag">Tema · Ordenamiento, búsqueda y recorrido</div>
+      <h3>Algoritmos de Ordenamiento y Búsqueda</h3>
+      <p>Burbuja, selección, inserción; búsqueda lineal y binaria; complejidad algorítmica.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+  </div>
+</div>
+
+<!-- UNIDAD III -->
+<div class="unit">
+  <div class="unit-head">
+    <span class="unit-num">Unidad III</span>
+    <h2>Estructuras de datos avanzadas</h2>
+    <span class="unit-hours">20 h (10 saber · 10 saber hacer)</span>
+  </div>
+  <p class="unit-purpose">El estudiante implementará estructuras de datos avanzadas para diseñar soluciones óptimas en entornos de programación.</p>
+
+  <div class="card-grid">
+    <a class="card" href="arboles-java-explicacion.html">
+      <div class="tag">Tema · Árboles</div>
+      <h3>Árboles</h3>
+      <p>Componentes, operaciones de un ABB, y los cuatro algoritmos de recorrido (pre/in/post/niveles).</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="diccionarios-java-explicacion.html">
+      <div class="tag">Tema · Diccionarios</div>
+      <h3>Diccionarios</h3>
+      <p>Pares clave-valor, función hash, cubetas, operaciones put/get/remove/containsKey.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+    <a class="card" href="conjuntos-java-explicacion.html">
+      <div class="tag">Tema · Conjuntos</div>
+      <h3>Conjuntos</h3>
+      <p>Unicidad, pertenencia, diagrama de Venn interactivo, unión/intersección/diferencia.</p>
+      <span class="go">Abrir objeto de aprendizaje →</span>
+    </a>
+  </div>
+</div>
+
+<div class="signature">
+  <div class="line"></div>
+  <div class="name">MTI Luis Alberto Mendoza San Juan</div>
+  <div class="title">Elaboró</div>
+  <div class="subject">Programa de asignatura: Estructura de Datos (E-ETD-2) · Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</div>
+</div>
+
+</body>
+</html>
